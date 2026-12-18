@@ -5,6 +5,25 @@ summary: "A self-hosted memory layer for personal AI agents. Applications can re
 
 I separated memory storage and retrieval from the agent client so that what I learn can outlast the product I used to record it.
 
+## System architecture
+
+```text
+Personal Memory System
+├── Interfaces
+│   ├── Web      # Next.js
+│   └── Agents   # MCP / REST
+├── Services
+│   ├── Records  # Revisions
+│   ├── Memory   # Adopt, recall
+│   └── Actions  # Plan, result
+├── Worker       # Extraction
+└── SQLite
+    ├── Core     # Source links
+    └── Audit    # Write history
+```
+
+The web interface and external agents use the same services. With automatic extraction enabled, saving an experience also queues a background job. A worker calls the model asynchronously, so the record is available immediately.
+
 ## Capture experiences during a task
 
 Conversations and task results often contain the details worth keeping. At the end of a task, an authorized agent can record the circumstances, the approach and the outcome. This saves me from transcribing the conversation into a separate form.
