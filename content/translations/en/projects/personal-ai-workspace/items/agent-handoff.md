@@ -1,42 +1,36 @@
 ---
-title: "How two AI clients share one action"
-summary: "One client prepares a plan from an earlier experience. Another records the result. An action ID, a source revision and a write receipt keep them in sync."
+title: "How agents share memories and actions"
+summary: "The workspace offers the same operations over REST and MCP. Each agent has its own permissions to retrieve memories, read experiences and update actions."
 ---
 
-Imagine asking an assistant on your laptop to prepare a duplicate submission test, then using another client to log the outcome. The second client needs the plan, the reasoning behind it and the latest progress. Even a full copy of the chat could miss a step someone just edited on the web.
+I keep long-term memory and task progress in the workspace. When another agent takes over, it can read the relevant records directly. I can skip the work of summarizing and forwarding chat histories.
 
-The workspace gives each action a stable ID. Two clients with separate permissions can use it to read the same record.
+## Where the records live
 
-## One record across the web and AI clients
+I built the workspace with TypeScript and Next.js. A local SQLite database holds the core records. The web interface and external agents use the same services, so a revision I make on the web is available to other clients with read access.
 
-The workspace uses TypeScript and Next.js. The web interface and AI clients call the same service for experiences and actions. SQLite stores the core records. When someone saves a result, one transaction creates an experience, links it to the action and updates the action’s status. If any step fails, the earlier writes roll back.
+I set permissions for each client. An agent that retrieves memories only needs read access. If I want it to record experiences for me, I can grant access to that specific write operation. I can follow recent AI writes back to the records and review what changed.
 
-Job applications, workouts and coffee logs have their own services. For example, a set logged offline on a phone syncs to the fitness service when the app reconnects. The desktop workspace reads the same training history from that service.
+## How an experience informs a memory
 
-## Create an action from a source
+An authorized agent can use `workspace_create_experience` to record the circumstances, method, outcome and supporting materials. To suggest a lesson from that experience, it can call `memory_propose_record` and cite the specific revision it used.
 
-The first client calls `workspace_search` to find “duplicate submission” and `workspace_get_experience` to check the conditions. Suppose it chooses revision 2, which says to disable the button while the request is in flight to prevent rapid clicks.
+Another agent can call `memory_recall_records` to retrieve active memories for a task, along with the conditions where they apply and excerpts from their sources. With permission to read experiences, it can use `workspace_get_experience` to look up the full account.
 
-The client passes the experience ID and `sourceRevision` to `workspace_create_action`. The action now points to revision 2. If someone adds “only works for repeated clicks” tomorrow and saves revision 3, the test still points back to the text we used when planning it.
+## How an action changes hands
 
-## Check the current plan before writing
+When a client calls `workspace_create_action`, the workspace records the source experience ID and revision. Another client can pass the action ID to `workspace_get_action` to read the plan, current progress and original source. Later edits to the experience leave that reference intact.
 
-The second client calls `workspace_get_action` to read the steps, status, source and current `version`. If someone just changed the test from a normal connection to a simulated timeout, a write based on the old version will conflict. The client needs to read the plan again and check which conditions the test actually used.
-
-| Field | Question it answers |
+| Field | Purpose |
 | --- | --- |
-| sourceRevision | Which revision of the experience informed this action? |
-| version | Has anyone changed the action since I read it? |
-| commandId | Is this a new write or a retry of the previous request? |
+| sourceRevision | Identify the revision used to make the plan |
+| version | Check whether the action has changed since the last read |
+| commandId | Recognize a retry of the same write |
 
-Calling `workspace_record_result` creates an experience, links it to the action and marks the action complete. A client can also mark the action complete first and leave it in the queue for missing results. Finishing a test tells us nothing yet about whether the fix worked.
+When the next client submits an outcome, `workspace_record_result` creates a new experience, links it to the action and marks the action complete in one transaction. If a step fails, earlier writes roll back. A client can also mark an action complete first and record the outcome later.
 
-## When the response gets lost
+## Avoiding duplicates and overwrites
 
-Suppose the server saved the result but the response never arrived. The same client can retry with the same `commandId` and arguments to retrieve the original receipt. Sending different content under that ID fails. To correct a saved outcome, edit the resulting experience.
+If the server saves a result but the response gets lost, the same client can retry with the original `commandId` and arguments to retrieve the receipt. Reusing that ID for different content fails.
 
-This is how the workspace handles the very problem in the demo. A button can prevent another click. The server also needs a way to recognize repeated requests for the same operation.
-
-## What each client can access
-
-Clients use REST or MCP. The owner can grant read-only or read-write access per module and narrow it to individual tools. An assistant that only needs to search previous experiences can have read access. Creating an action requires a separate write grant. The owner can follow recent AI writes back to their records to check the changes.
+If two clients edit the same action, the second client may submit a stale `version`. The workspace rejects the write so the client can read the latest record, check the differences and preserve the other client’s changes before resubmitting.

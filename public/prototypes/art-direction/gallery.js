@@ -10,7 +10,7 @@ export function gallery(locale) {
     </main>${footer(locale,'CODE AS PRACTICE. SYSTEMS AS FORM.')}</div>`;
 }
 export function bindGallery(stage, locale) {
-  const projects={calle:['CALL-E','VOICE AGENT / GOAL RUNTIME',t(locale,'面向长期目标的语音 Agent。让一次对话，成为持续执行的起点。','A voice agent for long-term goals. A conversation becomes a starting point for continued action.'),'/projects/call-e'],workspace:[t(locale,'个人 AI 工作台','Personal AI Workspace'),'LEARNING / MEMORY / ACTIONS',t(locale,'找到上次的做法，按这次的条件调整计划，再记下实际结果。','Find what worked last time, adapt the plan and record the outcome.'),'/projects/personal-ai-workspace']};
+  const projects={calle:['CALL-E','VOICE AGENT / GOAL RUNTIME',t(locale,'面向长期目标的语音 Agent。让一次对话，成为持续执行的起点。','A voice agent for long-term goals. A conversation becomes a starting point for continued action.'),'/projects/call-e'],workspace:[t(locale,'个人 AI 工作台','Personal AI Workspace'),'PERSONAL AGENTS / MEMORY',t(locale,'把有价值的经历保存在自己手里，换了 AI 产品也能接着用。','I keep my own record of what I’ve learned so my agents can use it across AI products.'),'/projects/personal-ai-workspace']};
   stage.querySelectorAll('[data-project]').forEach(button=>button.addEventListener('click',()=>{
     const p=projects[button.dataset.project];
     stage.querySelectorAll('[data-project]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));

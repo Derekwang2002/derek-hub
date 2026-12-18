@@ -12,7 +12,7 @@ export function HomeNavigationPreview({ section, locale }: { section: Navigation
     </div>}
     {section.id === "blog" && <div className={styles.article}><strong>{section.entries[0]?.title}</strong></div>}
     {section.id === "projects" && <div className={styles.projectFlow}>
-      {(locale === "zh" ? ["学习", "行动", "复盘"] : ["Learn", "Act", "Review"]).map(label =>
+      {(locale === "zh" ? ["记录", "回顾", "复用"] : ["Save", "Recall", "Reuse"]).map(label =>
         <span key={label}>{label}</span>
       )}
     </div>}

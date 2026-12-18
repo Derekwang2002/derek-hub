@@ -124,12 +124,12 @@ export const projectDefinitions: ProjectDefinition[] = [
     slug: "personal-ai-workspace",
     name: { en: "Personal AI Workspace", zh: "个人 AI 工作台" },
     summary: {
-      en: "Study from saved sources, reuse past work and track what happens next.",
-      zh: "从原始材料出发学习，把过往经历用在下一次行动中，记录实际结果。"
+      en: "A record of my experiences that my AI agents can share across products.",
+      zh: "记录有价值的经历，为不同产品里的个人 Agent 提供长期记忆。"
     },
     status: "active",
     overview: {
-      updated: "2026-12-17",
+      updated: "2026-12-18",
       reviewedRevision: "workspace-local@2026-12-17"
     },
     sections: [
@@ -143,7 +143,7 @@ export const projectDefinitions: ProjectDefinition[] = [
         sectionSlug: "product",
         kind: "document",
         status: "published",
-        updated: "2026-12-17",
+        updated: "2026-12-18",
         reviewedRevision: "workspace-local@2026-12-17"
       },
       {
@@ -151,7 +151,7 @@ export const projectDefinitions: ProjectDefinition[] = [
         sectionSlug: "explore",
         kind: "interactive",
         status: "published",
-        updated: "2026-12-17",
+        updated: "2026-12-18",
         reviewedRevision: "workspace-local@2026-12-17",
         assetPath: {
           en: "/projects/personal-ai-workspace/retry-lab/en/index.html",
@@ -163,7 +163,7 @@ export const projectDefinitions: ProjectDefinition[] = [
         sectionSlug: "engineering",
         kind: "document",
         status: "published",
-        updated: "2026-12-17",
+        updated: "2026-12-18",
         reviewedRevision: "workspace-local@2026-12-17"
       }
     ]

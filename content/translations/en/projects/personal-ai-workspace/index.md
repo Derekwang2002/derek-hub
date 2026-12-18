@@ -1,30 +1,28 @@
 ---
 title: "Personal AI Workspace"
-summary: "A self-hosted workspace for study, work and daily records. An AI assistant can find sources and draft a plan. Each action preserves the reasoning behind it."
+summary: "A long-term memory layer for my personal AI agents and a place to record and revisit my own experiences."
 ---
 
-Last time a form produced two records, disabling the submit button fixed it. This time the user clicked once and the database still has two rows. Searching for “duplicate submission” brings up the old note. Will the same fix work again?
+I built this workspace so I can switch AI products and still use what I’ve learned from my own experiences.
 
-I built this workspace to keep track of two details I often miss in notes. **Under what conditions did I try this? What happened when those conditions changed?**
+## Capture experiences as I work
 
-## Start with a past experience
+By the time I finish a task, my conversation with an agent often contains what happened, why I made a decision and how it turned out. I can ask an agent with write access to save that experience right there. That saves me from copying the conversation into another app and filling out a form.
 
-Write down what happened first. Add the circumstances, steps, outcome and sources when you have them. When a similar problem comes up, start a new action from that experience and adapt the plan. The action keeps a reference to the exact revision you chose.
+When I write an entry myself, a short account of what happened is enough. I can add the date, circumstances, steps and outcome later. The workspace keeps the original sources and a history of revisions.
 
-For the form, the new plan is to let the client retry after a timeout and count how many times the server writes the data. If a second request arrives while the button is still disabled, we have learned something about the limits of the original fix. Saving the result as a new experience keeps both attempts available for review.
+## Share memory across agents
 
-[Try the example](/projects/personal-ai-workspace/retry-lab). It runs in this page with fictional records.
+**An experience records what happened. A memory captures what I learned from it.** The original record preserves the circumstances, method and outcome of an attempt. A lesson drawn from it should also say when it applies.
 
-## Study, work and daily life
+With automatic memory enabled, the workspace proposes memories based on my own words, experiences and recorded outcomes. I can check the sources, edit a suggestion and decide whether to keep it. I can revise or retire a memory as circumstances change.
 
-- **Study.** Collect bilingual excerpts or follow an AI update back to its original source. Organize the material by topic, write practice questions, request hints and revisit earlier answers.
-- **Work.** Save a company before it has a suitable opening. Add deadlines later and track applications and interviews separately for each role.
-- **Daily life.** Compare a set with the weight and reps from your last workout. Log a pour-over to update the amount of coffee left in the bag. Link a shared dinner receipt to an existing entry in your personal ledger.
+The records live independently of any one AI product. When I switch to another tool that supports REST or MCP, I can authorize a new agent to search the same memories, follow their sources back to the original experiences and pick up where I left off.
 
-Each kind of record follows its own rules. Linking a shared receipt explains a payment without adding a second expense.
+## Control the data and how I see it
 
-## What the assistant can do
+I run the workspace on my own hardware. I choose what each agent can read or change and can review its writes. Tasks that use an external model send the relevant content to the model service I configure.
 
-The built-in assistant can search past experiences within a topic, cite relevant memories and draft an action. You can check the sources and edit the steps before adopting the plan. With permission, external AI clients can use REST or MCP to pick up the same action and update its progress.
+I design each view around what I want to know. When I study, I can review source material, answers and feedback by topic. During a workout, I see the weight and reps from my last session alongside the current set. When I look for work, I can browse companies or check deadlines by role. I can change how I view those records without entering them again.
 
-The workspace and its core records live on a device I control. Model-assisted tasks send relevant content to the configured model service. Visitors to this site have access only to the project guide and a self-contained demo.
+[Try the experience reuse demo](/projects/personal-ai-workspace/retry-lab). It runs in the browser with fictional data.

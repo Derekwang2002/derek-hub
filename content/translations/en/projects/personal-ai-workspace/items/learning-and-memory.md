@@ -1,32 +1,26 @@
 ---
-title: "What did I read, answer and remember?"
-summary: "A study session about retries shows how the workspace keeps original sources, hints, self-assessments and the assistant’s long-term memories distinct."
+title: "From personal experience to long-term memory"
+summary: "The workspace preserves the original account of an experience so an agent can later retrieve a lesson, its sources and the conditions where it applies."
 ---
 
-Suppose the inbox contains this excerpt.
+When an agent remembers a method I used, I want it to be able to tell me why I chose it, how often I tried it and what happened.
 
-> The client timed out waiting for a response. The server may already have saved the data. If the client generates a new request ID on every retry, how can the server tell that two requests came from one action?
+## Keep the original account
 
-A week later, the most useful part might be the question I could not answer. The workspace keeps the source, my answer and the assistant’s interpretation separate so I can review each one.
+A few sentences are enough to start an entry. I can write them myself or ask an authorized agent to record the experience during a conversation. If I add details about the circumstances, method or outcome later, the workspace keeps the earlier version. A quoted passage links back to its source.
 
-## Keep the original
+That history matters when I study. The workspace keeps the source material, my submitted answer and later feedback separate. Bilingual excerpts retain the original, the machine translation and the source. I can also save a particular version of an AI update to my inbox.
 
-Paste text, import Markdown or save a link. Saving a link alone keeps the URL. A bilingual excerpt displays the original and the machine translation separately, alongside the translation direction and any available source details.
+If I open a hint before submitting an answer, that attempt is marked as assisted. Asking for an explanation afterwards leaves the original answer intact. During review, I can see what I wrote at the time and where I needed help.
 
-An AI update can also become study material. If a tool changes its retry policy, open the evidence and save that version of the update to the inbox. Saving it again returns the same item. If the publisher issues a correction, you can still identify the version you studied.
+## Decide what to keep as memory
 
-## Leave a question for later
+Once enabled, automatic memory processes my messages in newly completed assistant conversations, new or revised experiences and recorded outcomes. An assistant’s suggestion or an unfinished plan does not count as evidence of what happened.
 
-Enable learning for a topic such as distributed systems. Add a unit on retries and attach the excerpt. Write a question yourself or review a draft from the teaching assistant against the source before accepting it.
+I can explicitly ask the assistant to remember a preference. When it infers a method from my experiences, the workspace first presents a proposed memory with supporting excerpts. I can edit the wording, specify topics and conditions, then accept or reject it.
 
-For example, the server saved the form but the response was lost. **What should the client reuse when it submits the form again?** If my first answer was “disable the button,” I can keep that answer and look for the automatic retry it fails to explain in the request log.
+## Check the evidence next time
 
-- Opening a hint or reference answer before submitting marks that attempt as assisted. A fresh attempt lets me try again independently.
-- Asking for help after submitting leaves the saved answer and its assistance record intact.
-- The review queue includes assisted attempts, answers awaiting feedback and topics I flagged. I use my own answers to judge whether I can explain the idea or apply it elsewhere.
+For a new task, an agent can retrieve active memories by task and topic. A memory can cite the experience, source material or message it came from so I can check the reasoning.
 
-## Keep the conditions with the lesson
-
-With automatic memory enabled, the assistant can suggest memories based on user messages, experiences and recorded outcomes. One candidate might read, “When investigating duplicate writes, check for both double clicks and automatic retries.” I can inspect the source, narrow the conditions and decide whether to keep it.
-
-If a background job turns out to be another source of retries, I can revise that memory. Existing citations retain the wording they used. Retiring the memory keeps it out of future retrieval while preserving the evidence for past decisions.
+The next time I try a method, I can save the result as a new experience. I can use that evidence to revise the memory or retire a conclusion that no longer holds. Retired memories stay out of future retrieval, while earlier citations still point to the versions they used.

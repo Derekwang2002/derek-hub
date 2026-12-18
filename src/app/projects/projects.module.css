@@ -78,5 +78,6 @@
   .projectMeta { flex-direction: column; align-items: flex-end; gap: .4rem; margin-top: 0; }
   .projectStatus > span { display: none; }
   .heroMeta { justify-content: space-between; }
-  .heroMeta time { margin-left: auto; }
+  /* Leave space for the fixed table of contents handle at the right edge. */
+  .heroMeta time { margin-left: auto; margin-right: .75rem; }
 }
