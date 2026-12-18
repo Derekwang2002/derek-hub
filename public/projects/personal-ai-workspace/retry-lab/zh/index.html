@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>复用一次排查经历</title>
+  <link rel="stylesheet" href="../lab.css">
+  <script defer src="../lab.js"></script>
+</head>
+<body>
+<main>
+  <header><span>原经历 · 第 2 版</span><button id="reset">重新开始</button></header>
+  <h1>提交后禁用按钮</h1>
+  <p>上次用户连点两下，表单保存了两次。试试在等待响应时锁住按钮。</p>
+  <fieldset>
+    <legend>选择这次的测试条件</legend>
+    <label><input type="radio" name="scenario" value="click" checked><span>连续点击</span></label>
+    <label><input type="radio" name="scenario" value="retry"><span>超时重试</span></label>
+  </fieldset>
+  <section aria-live="polite" aria-atomic="true">
+    <ol>
+      <li><b>–</b>点击</li>
+      <li><b>–</b>请求</li>
+      <li><b>–</b>写入</li>
+    </ol>
+    <div hidden>
+      <h2>准备复用</h2>
+      <p data-case="click">用户快速点击两次。观察第二次点击能否发出请求。</p>
+      <p data-case="retry">用户只点一次。服务端保存成功，响应丢失，客户端自动重试。</p>
+    </div>
+    <div hidden>
+      <h2>待行动 · 引用第 2 版</h2>
+      <p>行动已建立。以后即使修订原经历，这次测试仍沿用第 2 版的做法。</p>
+    </div>
+    <div hidden>
+      <h2>行动已完成 · 待补结果</h2>
+      <p data-case="click">按钮拦住了第二次点击。服务端只收到一个请求，写入一条记录。</p>
+      <p data-case="retry">自动重试绕过了按钮。服务端把重试当成新请求，又写了一条记录。</p>
+    </div>
+    <div hidden>
+      <h2>已保存为新经历 · 第 1 版</h2>
+      <p data-case="click">有效。禁用按钮可以拦住连点。原经历第 2 版仍保留在这次行动里。</p>
+      <p data-case="retry">无效。下次试试让重试沿用同一操作编号，由服务端识别重复请求。</p>
+    </div>
+  </section>
+  <button id="advance">
+    <span>按这个方法创建行动</span><span hidden>运行测试并标记完成</span>
+    <span hidden>保存结果为新经历</span><span hidden>换个条件再试</span>
+  </button>
+</main>
+</body>
+</html>

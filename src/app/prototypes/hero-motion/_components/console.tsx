@@ -53,7 +53,7 @@ export function ConsoleHero({ locale }: { locale: ContentLocale }) {
             {entries.map(entry => <div key={entry.id} className={`${base.commandGroup} ${styles.outputEntry}`}><Command>{entry.command}</Command>
               {entry.kind === "about" && <p>Derek Wang<br />USC · M.S. Computer Science<br />AI Agents · Backend engineering<br /><a href={localePath(locale, "/about")}>{zh ? "关于我" : "About me"} ↗</a></p>}
               {entry.kind === "stack" && <Stack />}
-              {entry.kind === "projects" && <div className={styles.projectOutput}><a href={localePath(locale, "/projects/call-e")}><span>CALL-E</span><span>{zh ? "长期目标 · 语音 Agent" : "Long-term goals · Voice agent"} ↗</span></a><a href={localePath(locale, "/projects/ai-intelligence")}><span>MATRIX</span><span>{zh ? "AI 进展与长期趋势" : "AI developments & trends"} ↗</span></a></div>}
+              {entry.kind === "projects" && <div className={styles.projectOutput}><a href={localePath(locale, "/projects/call-e")}><span>CALL-E</span><span>{zh ? "长期目标 · 语音 Agent" : "Long-term goals · Voice agent"} ↗</span></a><a href={localePath(locale, "/projects/personal-ai-workspace")}><span>{zh ? "个人 AI 工作台" : "Personal AI Workspace"}</span><span>{zh ? "学习 · 记忆 · 行动" : "Learning · Memory · Actions"} ↗</span></a></div>}
               {entry.kind === "help" && <p>{zh ? "about · 关于我 / stack · 技术栈" : "about · Profile / stack · Tech stack"}<br />{zh ? "projects · 项目 / clear · 清屏" : "projects · Work / clear · Clear output"}<br /><span className={styles.dim}>{zh ? "↑↓ 历史记录 · Tab 补全 · Esc 退出" : "↑↓ history · Tab complete · Esc leave"}</span></p>}
               {entry.kind === "unknown" && <p>{zh ? "没有这个命令。输入 help 查看可用命令。" : "Command not found. Type help for available commands."}</p>}
             </div>)}

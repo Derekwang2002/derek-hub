@@ -121,42 +121,50 @@ export const projectDefinitions: ProjectDefinition[] = [
     ]
   },
   {
-    slug: "ai-intelligence",
-    name: { en: "MATRIX", zh: "MATRIX" },
-    summary: { en: "AI developments and long-term trends.", zh: "追踪 AI 进展与长期趋势。" },
+    slug: "personal-ai-workspace",
+    name: { en: "Personal AI Workspace", zh: "个人 AI 工作台" },
+    summary: {
+      en: "Study from saved sources, reuse past work and track what happens next.",
+      zh: "从原始材料出发学习，把过往经历用在下一次行动中，记录实际结果。"
+    },
     status: "active",
     overview: {
-      updated: "2026-09-27",
-      reviewedRevision: "matrix-v2-local-design@2026-09-27"
+      updated: "2026-12-17",
+      reviewedRevision: "workspace-local@2026-12-17"
     },
     sections: [
-      { slug: "methodology", label: { en: "Methodology", zh: "方法论" } },
-      { slug: "product-design", label: { en: "Product & Design", zh: "产品与设计" } }
+      { slug: "product", label: { en: "Product", zh: "产品" } },
+      { slug: "explore", label: { en: "Interactive", zh: "交互演示" } },
+      { slug: "engineering", label: { en: "Engineering", zh: "工程实践" } }
     ],
     items: [
       {
-        slug: "incremental-radar",
-        sectionSlug: "methodology",
+        slug: "learning-and-memory",
+        sectionSlug: "product",
         kind: "document",
         status: "published",
-        updated: "2026-09-01",
-        reviewedRevision: "00abc421"
+        updated: "2026-12-17",
+        reviewedRevision: "workspace-local@2026-12-17"
       },
       {
-        slug: "product-and-intelligence-design",
-        sectionSlug: "product-design",
-        kind: "document",
+        slug: "retry-lab",
+        sectionSlug: "explore",
+        kind: "interactive",
         status: "published",
-        updated: "2026-09-27",
-        reviewedRevision: "matrix-v2-local-design@2026-09-27"
+        updated: "2026-12-17",
+        reviewedRevision: "workspace-local@2026-12-17",
+        assetPath: {
+          en: "/projects/personal-ai-workspace/retry-lab/en/index.html",
+          zh: "/projects/personal-ai-workspace/retry-lab/zh/index.html"
+        }
       },
       {
-        slug: "glass-interface-design",
-        sectionSlug: "product-design",
+        slug: "agent-handoff",
+        sectionSlug: "engineering",
         kind: "document",
         status: "published",
-        updated: "2026-09-27",
-        reviewedRevision: "matrix-neutral-glass-local@2026-09-27"
+        updated: "2026-12-17",
+        reviewedRevision: "workspace-local@2026-12-17"
       }
     ]
   },

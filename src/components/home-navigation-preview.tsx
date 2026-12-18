@@ -11,7 +11,11 @@ export function HomeNavigationPreview({ section, locale }: { section: Navigation
       <Image src="/projects/csci678/lecture-4/figure-2.png" alt="" fill sizes="640px" className={styles.figure}/>
     </div>}
     {section.id === "blog" && <div className={styles.article}><strong>{section.entries[0]?.title}</strong></div>}
-    {section.id === "projects" && <div className={styles.projectImage}><Image src="/projects/ai-intelligence/design/matrix-dark.png" alt="" fill sizes="800px"/></div>}
+    {section.id === "projects" && <div className={styles.projectFlow}>
+      {(locale === "zh" ? ["学习", "行动", "复盘"] : ["Learn", "Act", "Review"]).map(label =>
+        <span key={label}>{label}</span>
+      )}
+    </div>}
     {section.id === "resources" && <div className={styles.resourcePrint}>{section.entries.map((entry, i) => <strong key={i}>{entry.title}</strong>)}</div>}
     {section.id === "about" && <div className={styles.schoolIdentity}>
       <div className={styles.schoolMark}><Image src="/schools/usc-seal.svg" alt="" width={240} height={240}/></div>

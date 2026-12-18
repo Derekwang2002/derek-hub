@@ -28,6 +28,10 @@ const nextConfig: NextConfig = {
     })));
   },
   async headers() {
+    const interactiveAssetHeaders = [
+      { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+      { key: "X-Content-Type-Options", value: "nosniff" }
+    ];
     return [
       {
         source: "/resumes/:file.pdf",
@@ -57,10 +61,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/projects/:project/source-atlas/:path*",
-        headers: [
-          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
-          { key: "X-Content-Type-Options", value: "nosniff" }
-        ]
+        headers: interactiveAssetHeaders
+      },
+      {
+        source: "/projects/personal-ai-workspace/retry-lab/:path+",
+        headers: interactiveAssetHeaders
       }
     ];
   },

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Reusing a previous fix</title>
+  <link rel="stylesheet" href="../lab.css">
+  <script defer src="../lab.js"></script>
+</head>
+<body>
+<main>
+  <header><span>Source · Revision 2</span><button id="reset">Start over</button></header>
+  <h1>Disable the button on submit.</h1>
+  <p>Last time, two quick clicks saved the form twice. Try locking the button while waiting for a response.</p>
+  <fieldset>
+    <legend>Choose a test scenario</legend>
+    <label><input type="radio" name="scenario" value="click" checked><span>Double click</span></label>
+    <label><input type="radio" name="scenario" value="retry"><span>Timeout retry</span></label>
+  </fieldset>
+  <section aria-live="polite" aria-atomic="true">
+    <ol>
+      <li><b>–</b>Clicks</li>
+      <li><b>–</b>Requests</li>
+      <li><b>–</b>Writes</li>
+    </ol>
+    <div hidden>
+      <h2>Ready to reuse</h2>
+      <p data-case="click">The user clicks twice in quick succession. Can the second click send a request?</p>
+      <p data-case="retry">The user clicks once. The server saves the form, the response gets lost and the client retries.</p>
+    </div>
+    <div hidden>
+      <h2>Planned · Using revision 2</h2>
+      <p>The action now points to revision 2. Editing the original experience later will leave this plan intact.</p>
+    </div>
+    <div hidden>
+      <h2>Test complete · Result pending</h2>
+      <p data-case="click">The button blocked the second click. The server received a single request and saved one record.</p>
+      <p data-case="retry">The automatic retry bypassed the button. The server treated it as a new request and saved a second record.</p>
+    </div>
+    <div hidden>
+      <h2>New experience saved · Revision 1</h2>
+      <p data-case="click">The fix worked for repeated clicks. This action still points to revision 2 of the original experience.</p>
+      <p data-case="retry">The fix failed on retries. Next time, reuse the same operation ID so the server can recognize a duplicate.</p>
+    </div>
+  </section>
+  <button id="advance">
+    <span>Create action from this fix</span><span hidden>Run and mark complete</span>
+    <span hidden>Save as a new experience</span><span hidden>Try the other scenario</span>
+  </button>
+</main>
+</body>
+</html>
