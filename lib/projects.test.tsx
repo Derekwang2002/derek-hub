@@ -49,7 +49,7 @@ test("loads the CALL-E tree with exact locale parity", async () => {
 test("Project index exposes only public Projects", async () => {
   for (const locale of ["en", "zh"] as const) {
     assert.deepEqual((await getAllProjects(locale)).map((project) => project.slug), [
-      "personal-ai-workspace",
+      "personal-memory",
       "derek-hub",
       "call-e"
     ]);

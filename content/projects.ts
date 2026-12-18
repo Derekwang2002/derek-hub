@@ -121,16 +121,16 @@ export const projectDefinitions: ProjectDefinition[] = [
     ]
   },
   {
-    slug: "personal-ai-workspace",
-    name: { en: "Personal AI Workspace", zh: "个人 AI 工作台" },
+    slug: "personal-memory",
+    name: { en: "Personal Memory System", zh: "个人记忆系统" },
     summary: {
-      en: "A record of my experiences that my AI agents can share across products.",
-      zh: "记录有价值的经历，为不同产品里的个人 Agent 提供长期记忆。"
+      en: "A self-hosted memory layer for personal AI agents across applications.",
+      zh: "面向个人 Agent 的自托管记忆层，支持跨应用检索与经历复用。"
     },
     status: "active",
     overview: {
       updated: "2026-12-18",
-      reviewedRevision: "workspace-local@2026-12-17"
+      reviewedRevision: "memory-service@2026-12-18"
     },
     sections: [
       { slug: "product", label: { en: "Product", zh: "产品" } },
@@ -144,7 +144,7 @@ export const projectDefinitions: ProjectDefinition[] = [
         kind: "document",
         status: "published",
         updated: "2026-12-18",
-        reviewedRevision: "workspace-local@2026-12-17"
+        reviewedRevision: "memory-service@2026-12-18"
       },
       {
         slug: "retry-lab",
@@ -152,10 +152,10 @@ export const projectDefinitions: ProjectDefinition[] = [
         kind: "interactive",
         status: "published",
         updated: "2026-12-18",
-        reviewedRevision: "workspace-local@2026-12-17",
+        reviewedRevision: "memory-service@2026-12-18",
         assetPath: {
-          en: "/projects/personal-ai-workspace/retry-lab/en/index.html",
-          zh: "/projects/personal-ai-workspace/retry-lab/zh/index.html"
+          en: "/projects/personal-memory/retry-lab/en/index.html",
+          zh: "/projects/personal-memory/retry-lab/zh/index.html"
         }
       },
       {
@@ -164,7 +164,7 @@ export const projectDefinitions: ProjectDefinition[] = [
         kind: "document",
         status: "published",
         updated: "2026-12-18",
-        reviewedRevision: "workspace-local@2026-12-17"
+        reviewedRevision: "memory-service@2026-12-18"
       }
     ]
   },

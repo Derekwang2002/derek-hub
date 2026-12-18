@@ -1,5 +1,5 @@
 ---
-title: "Personal AI Workspace joins the project collection"
+title: "Personal Memory System joins the project collection"
 summary: "A bilingual guide to studying from sources, reusing past experiences and sharing actions across clients."
 ---
 

@@ -14,8 +14,13 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   devIndicators: { position: "bottom-right" },
   async redirects() {
+    const renamedMemoryPage = (suffix: string) => ({
+      from: `/projects/personal-ai-workspace${suffix}`,
+      to: `/projects/personal-memory${suffix}`
+    });
     // Exact document paths keep existing course image URLs working unchanged.
     const movedPaths = [
+      ...["", "/learning-and-memory", "/retry-lab", "/agent-handoff", "/updates"].map(renamedMemoryPage),
       { from: "/blog/from-url-to-webpage", to: "/notes/computer-network-fundamentals" },
       ...notePostSlugs.map(slug => ({ from: `/blog/${slug}`, to: `/notes/${slug}` })),
       ...projectDefinitions.filter(project => project.status !== "draft" && collectionSection(project.slug) === "notes").flatMap(project =>
@@ -23,9 +28,15 @@ const nextConfig: NextConfig = {
           .map(suffix => ({ from: `/projects/${project.slug}${suffix}`, to: `/notes/${project.slug}${suffix}` }))
       )
     ];
-    return ["", "/zh"].flatMap(prefix => movedPaths.map(({ from, to }) => ({
+    const pages = ["", "/zh"].flatMap(prefix => movedPaths.map(({ from, to }) => ({
       source: `${prefix}${from}`, destination: `${prefix}${to}`, permanent: true
     })));
+    // Raw demo URLs carry the locale inside the asset path.
+    const assets = ["en/index.html", "zh/index.html", "lab.css", "lab.js"].map(file => {
+      const { from, to } = renamedMemoryPage(`/retry-lab/${file}`);
+      return { source: from, destination: to, permanent: true };
+    });
+    return [...pages, ...assets];
   },
   async headers() {
     const interactiveAssetHeaders = [
@@ -64,7 +75,7 @@ const nextConfig: NextConfig = {
         headers: interactiveAssetHeaders
       },
       {
-        source: "/projects/personal-ai-workspace/retry-lab/:path+",
+        source: "/projects/personal-memory/retry-lab/:path+",
         headers: interactiveAssetHeaders
       }
     ];
