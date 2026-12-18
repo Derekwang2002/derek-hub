@@ -1,0 +1,45 @@
+.resumes {
+  margin-top: 2.1rem;
+  scroll-margin-top: calc(var(--site-header-height) + 1.5rem);
+}
+.heading, .row, .row h3, .heading h2, .downloads, .downloads a, .switcher {
+  display: flex;
+  align-items: center;
+}
+.heading, .row { justify-content: space-between; gap: 1rem; }
+.heading { padding-bottom: .6rem; border-bottom: 1px solid var(--color-border); }
+.heading h2 { font-size: 1.2rem; letter-spacing: -.02em; font-weight: 650; margin: 0; gap: .6rem; }
+.row h3 { font-size: .94rem; font-weight: 550; gap: .7rem; margin: 0; }
+.row h3 span, .heading h2 span { font: 500 .75rem/1.4 ui-monospace, monospace; color: var(--color-text-muted); letter-spacing: .025em; }
+.switcher { border-radius: .55rem; padding: 3px; background: var(--color-surface-muted); }
+.switcher label { position: relative; cursor: pointer; }
+.switcher input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.switcher span {
+  font-size: .8rem; display: block; text-align: center; padding: .3rem .82rem;
+  color: var(--color-text-muted); border-radius: .4rem; min-width: 4rem;
+}
+.switcher input:checked + span {
+  font-weight: 550; color: var(--color-text); background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+.switcher input:focus-visible + span, .downloads a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.resumes:has(input[value="CN"]:checked) [data-language="EN"],
+.resumes:has(input[value="EN"]:checked) [data-language="CN"] { display: none; }
+.row { padding: .6rem 0; border-bottom: 1px solid var(--color-border-soft); }
+.downloads { gap: .55rem; }
+.downloads a {
+  font-size: .84rem; font-weight: 500; gap: .55rem; min-height: 2.25rem; min-width: 6.1rem;
+  justify-content: center; border-radius: .45rem; border: 1px solid var(--color-border);
+  color: var(--color-text-soft); text-decoration: none; background: var(--color-surface);
+}
+.downloads svg { color: var(--color-text-muted); }
+@media (hover: hover) {
+  .downloads a:hover { border-color: var(--color-text-muted); background: var(--color-surface-muted); }
+  .switcher label:hover span, .downloads a:hover svg { color: var(--color-text); }
+}
+@media (max-width: 540px) {
+  .row { align-items: stretch; flex-direction: column; gap: .6rem; padding: .95rem 0; }
+  .downloads a { flex: 1; min-height: 2.7rem; min-width: 0; }
+  .switcher span { min-width: 3.25rem; padding: .48rem .65rem; }
+  .heading h2 span { display: none; }
+}

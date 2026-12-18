@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/resumes/:file.pdf",
+        headers: [
+          { key: "Content-Disposition", value: "attachment" },
+          { key: "X-Robots-Tag", value: "noindex, noarchive" }
+        ]
+      },
+      {
         source: "/dev-test-uat-prod/:path*",
         headers: [
           {

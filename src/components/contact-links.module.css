@@ -18,8 +18,17 @@
 :where(:global(html:not([data-input="touch"]))) .email:hover svg { fill: #ea4335; } }
 .email:focus-visible svg { fill: #ea4335; }
 .about span { transition: transform 180ms ease; }
+.resumes svg { width: 1.05rem; height: 1.05rem; }
 @media (hover: hover) and (pointer: fine) {
 :where(:global(html:not([data-input="touch"]))) .about:hover span { transform: translate(2px, -2px); } }
+@media (min-width: 1181px) {
+  .compact { gap: .9rem; }
+  .compact a { gap: .32rem; font-size: .86rem; }
+}
+@media (min-width: 801px) and (max-width: 1180px) {
+  .compact { gap: 1rem; }
+  .compact .github .label, .compact .linkedin .label, .compact .email .label { display: none; }
+}
 @media (max-width: 800px) {
   .compact { position: relative; flex-wrap: nowrap; gap: .25rem; margin: 0; }
   .compact::before { content: ""; position: absolute; inset: .5rem 0; border-radius: 999px; background: color-mix(in srgb, var(--color-text) 3.5%, var(--color-bg)); pointer-events: none; }
@@ -32,6 +41,11 @@
   .compact a:active { color: var(--color-text); }
   .compact a:active::after { background: var(--color-surface-raised); }
   .compact a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}
+@media (max-width: 355px) {
+  .compact { gap: 0; }
+  .compact a { width: 2.4rem; }
+  .compact a + a::before { left: 0; }
 }
 @media (hover: hover) and (pointer: fine) {
 :where(:global(html:not([data-input="touch"]))):global(html[data-theme="dark"]) .github:hover svg { fill: #a371f7; } }

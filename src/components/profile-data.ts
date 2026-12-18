@@ -2,46 +2,54 @@ export const RESUME = {
   zh: {
     educationTitle: "教育背景",
     experienceTitle: "实习经历",
-    skillsTitle: "专业技能",
+    projectsTitle: "项目经历",
     education: [
-      { school: "南加利福尼亚大学", logo: "/schools/usc-seal.svg", degree: "计算机科学（硕士）", period: "2025 — 2027", coursework: "主修课程：算法分析、操作系统、数据库系统、信息检索、Web Technology 等" },
-      { school: "西南财经大学", logo: "/schools/swufe-logo.svg", degree: "信息管理与信息系统（信息系统与数据管理方向）（学士）", period: "2020 — 2024", coursework: "主修课程：数据结构、计算机网络、数据库原理、面向对象程序设计等" }
+      { school: "南加利福尼亚大学", logo: "/schools/usc-seal.svg", degree: "计算机科学硕士", period: "2025 — 2027", coursework: "算法分析、操作系统、数据库系统、信息检索、Web 技术" },
+      { school: "西南财经大学", logo: "/schools/swufe-logo.svg", degree: "信息管理与信息系统学士（信息系统与数据管理方向）", period: "2020 — 2024", coursework: "数据结构、计算机网络、数据库原理、面向对象程序设计" }
     ],
     experience: [
       {
         company: "AI Rudder",
         companyHref: "https://airudder.com/",
         role: "Agent 开发实习生",
-        period: "2026.6 — 2026.9",
-        intro: "参与 [CALL-E](https://www.heycall-e.com/) goal-oriented 语音外呼 Agent 运行时的核心链路设计与开发，负责[开源社区](https://github.com/CALLE-AI/call-e-integrations)的生态搭建，系统服务 1w+ 线上用户。",
-        techStack: "技术栈：Python、FastAPI、OpenAI Agents SDK、PostgreSQL、Redis、RabbitMQ、Taskiq、Pydantic、SSE",
+        period: "2026.06 — 2026.09",
+        intro: "在 [CALL-E](https://www.heycall-e.com/) 做电话 Agent 的外呼规划评测和通话追踪。",
         achievements: [
-          "**多角色 Agent 边界与副作用确认门：**MainAgent 持有用户会话（单 Foreground Turn 串行化），GoalAgent 经独立 goal-scoped session 持有长任务生命周期，两者仅通过 Runtime 的 typed event 通信，禁用 SDK handoff / agent-as-tool；外呼等真实副作用 100% 经结构化 Goal Confirmation 确认门（spec 级不变量），授权主体由服务端持有并重新校验，杜绝模型伪造授权。",
-          "**Goal → RunSpec → Run 持久化执行模型：**Goal 持有不可变、版本单调递增的 RunSpec，Run 负责确定精确版本与输入快照；终态 Goal Status 与 Goal Result（summary + evidence_refs）在同一 PostgreSQL 事务（Durable Boundary）原子提交，commit 后才经 Redis Streams 做 SSE 实时投递，支撑 1w+ 用户的会话与结果投递，丢失或重复不影响正确性。",
-          "**Execution Lease fencing 与 Provider Reconciliation：**Taskiq worker 以带单调递增 fencing epoch 的 Execution Lease 认领任务，durable write 前精确比对 lease 身份，隔离僵尸 worker；外呼提交结果不确定时按稳定 provider task name 做 Provider Reconciliation 而非盲目重拨，worker 故障恢复路径的重复外呼降为 0（机制保证）。",
-          "**开源集成与社区自动化：**开发 [n8n、Dify、HubSpot 外呼集成](https://github.com/CALLE-AI/awesome-phone-call-agents)，完善 Skill 生成器与 API 契约校验；基于 Python、LangChain / LangGraph 构建内部运营 Agent，结合对话上下文和官方文档生成 Discord 回复草稿供人工审核，完成 Issue 分类去重、PR/Issue 通知与日报，以 SQLite 持久化队列和幂等键抑制重复处理。"
+          "复核团队的 **249 条历史用例**时，我发现新版平均少问了 **30.9%** 的问题，但重复警告从 1 例增至 9 例。5 条没通过业务断言的商业外呼用例里，有 3 条拿到了模型满分。",
+          "我在工具返回结果中补上通话 ID，让一次外呼能从后台任务追到实际通话。遇到供应商响应超时，系统先核对已有任务，避免重复拨号。"
         ]
       },
       {
         company: "Takin.ai",
         role: "后端开发实习生",
-        period: "2024.8 — 2025.12",
-        intro: "负责内部运维 Agent 平台后端研发，将告警诊断端到端耗时从 15–30 分钟**压缩至 60 秒内**。",
-        techStack: "技术栈：Java、Spring Boot、Spring AI、DashScope、Milvus、ReAct、Function Calling、SSE",
+        period: "2025.05 — 2025.08",
+        intro: "开发多租户 RAG 知识库服务，负责文档索引、混合检索和带原文引用的研究问答。",
         achievements: [
-          "**三级 Agent 协作架构：**基于 Plan-Execute-Replan 范式设计 Planner → Executor → Supervisor 协作链路；Supervisor 校验结果并触发自动重试与策略切换，在 200+ 条真实告警样本下将工具调用成功率从 **70% 提升至 95%**。",
-          "**Agentic RAG 检索优化：**搭建基于 Milvus 的内部知识库，融合 MQE 多路召回、小块检索与父块返回的双层索引、Reflection 结果校验与 query 改写；在 150 条内部问答评测集上，召回率提升约 25%，检索准确率从 **65% 提升至 90%**。"
+          "用 Celery 异步处理文档，按章节和表格切分内容。命中片段缺少上下文时，再沿父章节、相邻段落和引用关系补全证据。",
+          "并行执行向量检索和 BM25，融合排名后按需精排。在后续 20 题的单库复测中，并行召回和 HTTP 连接复用将检索 P95 从 **2.54 秒降至 1.64 秒**，上下文召回率保持在 95%。"
         ]
       }
     ],
+    projects: [
+      {
+        title: "CALL-E 开发者支持 Agent 与生态插件",
+        period: "2026.07 — 2026.08",
+        description: "我在 AI Rudder 实习时开发了 Discord 分诊服务。同一条反馈里的故障和功能建议会分开处理，已有工单只追加来源，维护者在飞书审核回复草稿。我还为 [Dify](https://github.com/CALLE-AI/awesome-phone-call-agents/pull/23) 和 [HubSpot](https://github.com/CALLE-AI/awesome-phone-call-agents/pull/25) 开发外呼集成，维护 [n8n 工作流](https://github.com/CALLE-AI/awesome-phone-call-agents/pull/26)，并完善了 [API 契约校验](https://github.com/CALLE-AI/awesome-phone-call-agents/pull/51)。"
+      },
+      {
+        title: "群体智慧预测平台",
+        period: "2024.07 — 2024.10",
+        description: "为国家自然科学基金面上项目开发讨论社区。用 Spring Boot 实现题目发布、评论和关注，用 Caffeine 和 Redis 缓存热门题目，Quartz 批量刷新评论热度，Kafka 异步同步 Elasticsearch 索引。"
+      }
+    ]
   },
   en: {
     educationTitle: "Education",
     experienceTitle: "Experience",
-    skillsTitle: "Technical Skills",
+    projectsTitle: "Selected projects",
     education: [
-      { school: "University of Southern California", logo: "/schools/usc-seal.svg", degree: "M.S. in Computer Science", period: "2025 — 2027", coursework: "Coursework: Analysis of Algorithms, Operating Systems, Database Systems, Information Retrieval, Web Technology..." },
-      { school: "Southwestern University of Finance and Economics", logo: "/schools/swufe-logo.svg", degree: "B.S. in Information Management and Information Systems", period: "2020 — 2024", coursework: "Coursework: Data Structures, Computer Networks, Database Principles, Object-Oriented Programming..." }
+      { school: "University of Southern California", logo: "/schools/usc-seal.svg", degree: "M.S. in Computer Science", period: "2025 — 2027", coursework: "Analysis of Algorithms, Operating Systems, Database Systems, Information Retrieval, Web Technologies" },
+      { school: "Southwestern University of Finance and Economics", logo: "/schools/swufe-logo.svg", degree: "B.S. in Information Management and Information Systems", period: "2020 — 2024", coursework: "Data Structures, Computer Networks, Database Principles, Object-Oriented Programming" }
     ],
     experience: [
       {
@@ -49,26 +57,34 @@ export const RESUME = {
         companyHref: "https://airudder.com/",
         role: "Agent Engineering Intern",
         period: "Jun 2026 — Sep 2026",
-        intro: "Contributed to the core execution paths of the [CALL-E](https://www.heycall-e.com/) goal-oriented outbound voice Agent runtime, serving 10k+ online users. Built its [open-source community ecosystem](https://github.com/CALLE-AI/call-e-integrations).",
-        techStack: "Stack: Python, FastAPI, OpenAI Agents SDK, PostgreSQL, Redis, RabbitMQ, Taskiq, Pydantic, SSE",
+        intro: "I worked on outbound call planning, evaluation and call tracing for [CALL-E](https://www.heycall-e.com/).",
         achievements: [
-          "**Multi-role Agent boundaries and side-effect gates:** MainAgent owns the user chat session (serialized to a single Foreground Turn), while GoalAgent owns long-task lifecycles through an independent goal-scoped session; the two communicate only through Runtime typed events — no SDK handoff or agent-as-tool calls. 100% of real side effects such as outbound calls pass a structured Goal Confirmation gate (a spec-level invariant), with the authorization subject held and re-validated server-side, preventing model-forged authorization.",
-          "**Goal → RunSpec → Run durable execution model:** Goals own immutable, monotonically versioned RunSpecs, and each Run determines the exact version and input snapshot. The terminal Goal Status and Goal Result (summary + evidence_refs) commit atomically in one PostgreSQL transaction (the Durable Boundary); SSE live delivery over Redis Streams happens only after commit, so lost or duplicated delivery never affects correctness for 10k+ users.",
-          "**Execution Lease fencing and Provider Reconciliation:** Taskiq workers claim work with leases carrying monotonically increasing fencing epochs, verified exactly on every durable write to fence off zombie workers. Uncertain call submissions are resolved through Provider Reconciliation against a stable provider task name instead of blind redial, driving duplicate calls on the worker-failure recovery path to zero (guaranteed by design).",
-          "**Open-source integrations and community automation:** Built [n8n, Dify, and HubSpot calling integrations](https://github.com/CALLE-AI/awesome-phone-call-agents) and improved the Skill generator and API contract validation. Developed an internal operations agent with Python and LangChain / LangGraph that uses conversation context and official documentation to draft Discord replies for human review, triage and deduplicate Issues, and deliver PR/Issue notifications and daily digests; persisted work in SQLite with idempotency keys to suppress duplicate processing."
+          "In the team’s **249 archived cases**, the new planner asked **30.9% fewer follow-up questions**, but repeated warnings rose from 1 case to 9. The model judge gave perfect scores to 3 of the 5 outreach cases that failed business rules.",
+          "I added call IDs to tool results so we could trace a background job to an actual call. When a provider timed out, the service checked for an existing task before risking a second call."
         ]
       },
       {
         company: "Takin.ai",
         role: "Backend Engineering Intern",
-        period: "Aug 2024 — Dec 2025",
-        intro: "Developed the backend for an internal operations Agent platform, reducing end-to-end alert diagnosis **from 15–30 minutes to under 60 seconds**.",
-        techStack: "Stack: Java, Spring Boot, Spring AI, DashScope, Milvus, ReAct, Function Calling, SSE",
+        period: "May 2025 — Aug 2025",
+        intro: "I built a multi-tenant RAG backend for indexing documents, searching across collections and answering questions with citations.",
         achievements: [
-          "**Three-tier Agent collaboration:** designed a Planner → Executor → Supervisor flow using the Plan-Execute-Replan pattern. Supervisor validation triggers automatic retries and strategy changes, increasing tool-call success **from 70% to 95%** across 200+ production alert samples.",
-          "**Agentic RAG retrieval:** built an internal knowledge base on Milvus with MQE multi-path recall, child-chunk retrieval with parent-chunk returns, Reflection validation, and query rewriting. On 150 internal Q&A evaluations, recall improved by about 25% and retrieval accuracy rose **from 65% to 90%**."
+          "I used Celery to index documents by section and table. When a match lacked context, the retriever pulled in parent sections, neighboring passages and references.",
+          "I ran vector and BM25 searches in parallel and fused their rankings before optional reranking. In a later 20-query benchmark on one collection, parallel retrieval and HTTP connection reuse cut P95 from **2.54 s to 1.64 s** at 95% context recall."
         ]
       }
     ],
+    projects: [
+      {
+        title: "CALL-E developer support agent and integrations",
+        period: "Jul 2026 — Aug 2026",
+        description: "At AI Rudder, I built a Discord agent that splits bug reports from feature requests, links duplicate reports to existing issues and sends draft replies to Feishu for review. I also built calling integrations for [Dify](https://github.com/CALLE-AI/awesome-phone-call-agents/pull/23) and [HubSpot](https://github.com/CALLE-AI/awesome-phone-call-agents/pull/25), maintained the [n8n workflow](https://github.com/CALLE-AI/awesome-phone-call-agents/pull/26) and improved [API contract checks](https://github.com/CALLE-AI/awesome-phone-call-agents/pull/51)."
+      },
+      {
+        title: "Crowd Wisdom Forecasting Platform",
+        period: "Jul 2024 — Oct 2024",
+        description: "I built a Spring Boot discussion platform for an NSFC research project. I cached popular questions with Caffeine and Redis, refreshed comment rankings in batches with Quartz and used Kafka to update the Elasticsearch index asynchronously."
+      }
+    ]
   }
 } as const;

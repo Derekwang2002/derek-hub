@@ -14,6 +14,15 @@ export function ContactLinks({ locale, about = false, compactOnNarrow = false }:
     <a href="mailto:derekwang0282@gmail.com" className={styles.email} aria-label={`${emailLabel}: derekwang0282@gmail.com`} title={emailLabel}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5Zm2 2v.5l7 5 7-5V7l-7 5-7-5Zm14 3-7 5-7-5v7h14v-7Z" /></svg><span className={styles.label}>Email</span>
     </a>
+    {about && (
+      <Link href={localePath(locale, "/about#resumes")} className={styles.resumes}
+        aria-label={locale === "zh" ? "下载简历" : "Download résumé"} title={locale === "zh" ? "下载简历" : "Download résumé"}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path fill="none" d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h5" />
+        </svg>
+        <span className={styles.label}>{locale === "zh" ? "简历" : "Résumé"}</span>
+      </Link>
+    )}
     {about ? <Link href={localePath(locale, "/about")} className={styles.about}>{locale === "zh" ? "关于我" : "About me"}<span aria-hidden="true">↗</span></Link> : null}
   </div>;
 }

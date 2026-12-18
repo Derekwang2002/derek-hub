@@ -2,28 +2,29 @@ import Image from "next/image";
 import { localePath, type ContentLocale } from "../../lib/locale";
 import { ContactLinks } from "./contact-links";
 import { ProfileName } from "./profile-name";
+import { ResumeDownloads } from "./resume-downloads";
 import { RESUME } from "./profile-data";
 import styles from "../app/page.module.css";
 
 const STACK = [
   { label: { zh: "编程语言", en: "Languages" }, items: [
-    { name: "Python", icon: "python" }, { name: "Java", icon: "openjdk" }
+    { name: "Python", icon: "python" }, { name: "Java", icon: "openjdk" }, { name: "JavaScript" }
   ] },
   { label: { zh: "后端开发", en: "Backend" }, items: [
     { name: "FastAPI", icon: "fastapi" }, { name: "Spring Boot", icon: "springboot" },
     { name: "Spring Security", icon: "spring" }, { name: "SQLAlchemy" }, { name: "MyBatis" }, { name: "Pydantic" }
   ] },
   { label: { zh: "AI 工程", en: "AI engineering" }, items: [
-    { name: "OpenAI Agents SDK" }, { name: "Spring AI", icon: "spring" },
-    { name: "RAG" }, { name: "Function Calling" }, { name: "ReAct" }
+    { name: "OpenAI Agents SDK" }, { name: "Langfuse" }, { name: "RAGAS" },
+    { name: "RAG" }, { name: "Function Calling" }, { name: "MCP" }
   ] },
   { label: { zh: "数据与查询", en: "Data & querying" }, items: [
     { name: "SQL" },
     { name: "PostgreSQL", icon: "postgresql" }, { name: "MySQL", icon: "mysql" },
-    { name: "Redis", icon: "redis" }, { name: "Elasticsearch", icon: "elasticsearch" }, { name: "Milvus" }
+    { name: "Redis", icon: "redis" }, { name: "Elasticsearch", icon: "elasticsearch" }, { name: "pgvector" }, { name: "SQLite" }
   ] },
   { label: { zh: "消息与任务", en: "Messaging & jobs" }, items: [
-    { name: "Kafka", icon: "apachekafka" }, { name: "RabbitMQ", icon: "rabbitmq" }, { name: "Taskiq" }
+    { name: "Kafka", icon: "apachekafka" }, { name: "RabbitMQ", icon: "rabbitmq" }, { name: "Taskiq" }, { name: "Celery" }
   ] }
 ] satisfies Array<{ label: Record<ContentLocale, string>; items: Array<{ name: string; icon?: string }> }>;
 
@@ -34,10 +35,12 @@ export function AboutContent({ locale }: { locale: ContentLocale }) {
     <main className={styles.about} lang={zh ? "zh-CN" : "en"}>
       <header className={styles.intro}>
         <h1>{zh ? "关于我" : "About me"}</h1>
-        <p>{zh ? "我是 " : "I’m "}<strong><ProfileName showPortrait={false} href={localePath(locale, "/")} title={zh ? "首页" : "Home"} /></strong>{zh ? "，" : ", a computer science master’s student at the "}<a className={styles.resumeLink} href="https://www.usc.edu/" target="_blank" rel="noreferrer">{zh ? "南加利福尼亚大学" : "University of Southern California"}</a>{zh ? "计算机科学硕士在读。" : "."}</p>
-        <p>{zh ? "参与过语音外呼和运维 Agent 的开发，关注 AI Agent 与后端开发。这里记录我的所见所想与所做。" : "I’ve worked on voice and operations agents, with a focus on AI agents and backend development. This site records what I see, think, and build."}</p>
+        <p>{zh ? "我是 " : "I’m "}<strong><ProfileName showPortrait={false} href={localePath(locale, "/")} title={zh ? "首页" : "Home"} /></strong>{zh ? "（王兴恩），在" : " (Xingen Wang), a computer science master’s student at the "}<a className={styles.resumeLink} href="https://www.usc.edu/" target="_blank" rel="noreferrer">{zh ? "南加利福尼亚大学" : "University of Southern California"}</a>{zh ? "读计算机科学硕士。" : "."}</p>
+        <p>{zh ? "我做 AI 应用和后端开发。我在 CALL-E 评测电话 Agent 时，发现新版少问了不少问题。它是更懂用户了，还是漏掉了拨号前必须确认的信息？" : "I build AI applications and backend services. While evaluating CALL-E, I noticed the new voice agent asked fewer follow-up questions. Had it understood the user better, or had it skipped a necessary check?"}</p>
         <ContactLinks locale={locale} />
       </header>
+
+      <ResumeDownloads locale={locale} />
 
       <section className={styles.section} aria-labelledby="education">
         <h2 id="education">{resume.educationTitle}</h2>
@@ -63,9 +66,21 @@ export function AboutContent({ locale }: { locale: ContentLocale }) {
             </div>
             <div className={styles.experienceContent}>
               <p>{renderInlineText(job.intro)}</p>
-              <p className={styles.techNote}>{job.techStack}</p>
               <ul>{job.achievements.map((achievement) => <li key={achievement}>{renderInlineText(achievement)}</li>)}</ul>
             </div>
+          </article>
+        ))}
+      </section>
+
+      <section className={styles.section} aria-labelledby="projects">
+        <h2 id="projects">{resume.projectsTitle}</h2>
+        {resume.projects.map(project => (
+          <article className={styles.entry} key={project.title}>
+            <div className={styles.entryHeading}>
+              <h3>{project.title}</h3>
+              <time>{project.period}</time>
+            </div>
+            <p>{renderInlineText(project.description)}</p>
           </article>
         ))}
       </section>
