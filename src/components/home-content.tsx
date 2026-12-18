@@ -35,8 +35,17 @@ export function AboutContent({ locale }: { locale: ContentLocale }) {
     <main className={styles.about} lang={zh ? "zh-CN" : "en"}>
       <header className={styles.intro}>
         <h1>{zh ? "关于我" : "About me"}</h1>
-        <p>{zh ? "我是 " : "I’m "}<strong><ProfileName showPortrait={false} href={localePath(locale, "/")} title={zh ? "首页" : "Home"} /></strong>{zh ? "（王兴恩），在" : " (Xingen Wang), a computer science master’s student at the "}<a className={styles.resumeLink} href="https://www.usc.edu/" target="_blank" rel="noreferrer">{zh ? "南加利福尼亚大学" : "University of Southern California"}</a>{zh ? "读计算机科学硕士。" : "."}</p>
-        <p>{zh ? "我做 AI 应用和后端开发。我在 CALL-E 评测电话 Agent 时，发现新版少问了不少问题。它是更懂用户了，还是漏掉了拨号前必须确认的信息？" : "I build AI applications and backend services. While evaluating CALL-E, I noticed the new voice agent asked fewer follow-up questions. Had it understood the user better, or had it skipped a necessary check?"}</p>
+        <p>
+          {zh ? "我是 " : "I’m "}
+          <strong><ProfileName showPortrait={false} href={localePath(locale, "/")} title={zh ? "首页" : "Home"} /></strong>
+          {zh ? "（王兴恩），目前在" : " (Xingen Wang), a master’s student in computer science at the "}
+          <a className={styles.resumeLink} href="https://www.usc.edu/" target="_blank" rel="noreferrer">
+            {zh ? "南加利福尼亚大学" : "University of Southern California"}
+          </a>
+          {zh
+            ? "攻读计算机科学硕士学位。我专注于 AI 应用开发和后端工程，对智能体评测和信息检索尤其感兴趣。"
+            : ". I build AI applications and backend systems, with a particular interest in AI agent evaluation and information retrieval."}
+        </p>
         <ContactLinks locale={locale} />
       </header>
 
